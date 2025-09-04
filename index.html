@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADVANCED.gg Jar Widget</title>
+  <style>
+    body {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #jar-container {
+      display: inline-block;
+      position: relative;
+    }
+
+    #jar {
+      width: 250px; /* larger size */
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* soft shadow */
+      border-radius: 10px; /* slightly rounded edges */
+    }
+
+    @keyframes bounce {
+      0%   { transform: scale(1); }
+      20%  { transform: scale(1.25); }
+      40%  { transform: scale(0.95); }
+      60%  { transform: scale(1.1); }
+      80%  { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .bounce {
+      animation: bounce 0.6s ease;
+    }
+
+    /* Optional: subtle glow on hover */
+    #jar:hover {
+      box-shadow: 0 15px 35px rgba(0,255,255,0.7);
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <div id="jar-container">
+    <img id="jar" src="https://advanced.gg/cdn/shop/files/ADV-Focus-PineappleDragonFruit-01.png?v=1754069741&width=700" alt="ADVANCED.gg Jar">
+  </div>
+
+  <script>
+    const jar = document.getElementById('jar');
+
+    jar.addEventListener('click', () => {
+      jar.classList.add('bounce');
+      setTimeout(() => { jar.classList.remove('bounce'); }, 600); // match animation duration
+    });
+  </script>
+</body>
+</html>
